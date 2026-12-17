@@ -1,0 +1,26 @@
+tools/verify_checkpoint.py, PhenoLite-ECA checkpoints full_gated_s0, full_gated_s1, full_gated_s2
+(validation split: 290 images; test split: 144 images; mAP@50 tolerance 0.3 points)
+
+== seed 0 ==
+layer  4 C3_PhenoLite     alpha = +0.1891
+layer  8 C3_PhenoLiteECA  alpha = +0.0634
+val   mAP@50 93.1 (expected 93.1), mAP@50-95 55.6 (log 55.5)   OK
+test  mAP@50 89.4 (expected 89.4)   OK
+
+Reproduced.
+
+== seed 1 ==
+layer  4 C3_PhenoLite     alpha = +0.2286
+layer  8 C3_PhenoLiteECA  alpha = +0.1365
+val   mAP@50 93.8 (expected 93.8), mAP@50-95 56.7 (log 56.7)   OK
+test  mAP@50 92.3 (expected 92.3)   OK
+
+Reproduced.
+
+== seed 2 ==
+layer  4 C3_PhenoLite     alpha = +0.2202
+layer  8 C3_PhenoLiteECA  alpha = +0.0481
+val   mAP@50 94.5 (expected 94.5), mAP@50-95 55.9 (log 56.1)   OK
+test  mAP@50 91.8 (expected 91.8)   OK
+
+Reproduced.
