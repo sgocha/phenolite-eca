@@ -119,10 +119,22 @@ The depth-matched notebook gives 89.9 ± 1.4 % test mAP@50 (per seed 90.4, 88.3,
 
 ## Data and weights
 
-The images are not in the repository. The greenhouse images were taken in Bhutan; the public fruiting images come from the Tomato Maturity Detection and Quality
-Grading Dataset (Khatun et al., 2023, CC BY 4.0, https://doi.org/10.17632/s42kpg8h37.1). The composition of the dataset (images and boxes per class and
-split) is in Table 1 of the paper; `scripts/count_dataset.py` reproduces it from the label files. Trained weights are available from the corresponding
-author on request.
+## Data and weights
+
+The images are not in the repository. The dataset contains 1,449 source images of tomato plants in three growth stages (flowering, fruiting, vegetative) plus background-only images. About 41 % of the source images are our own greenhouse images, taken in Bhutan with a DSLR camera between March to October 2025. The rest come from four public datasets:
+
+| Public dataset | Source | Licence |
+|---|---|---|
+| Tomato Maturity Detection and Quality Grading Dataset (Khatun et al., 2023) | Mendeley Data, https://doi.org/10.17632/s42kpg8h37.1 | CC BY 4.0 |
+| Real-world Tomato Image Dataset (Math, 2020) | Mendeley Data, https://doi.org/10.17632/9zyvdgp83m.1 | CC BY 4.0 |
+| Tomato Flower 3-Class Dataset (Karim, 2024) | Kaggle, `jawadulkarim117/tomato-flower-3-class` | MIT |
+| Tomato Plant Stages Dataset (Sudheer, 2024) | Kaggle, `arjunsudheer326/tomato-plant-stages-dataset` | CC BY-NC-SA 4.0 |
+
+Own and public images are mixed in every class. About 68 of the 502 flowering, 175 of the 492 vegetative and 340 of the 442 fruiting source images are our own, and the 13 background-only images are our own. Public images therefore make up the larger share of the flowering and vegetative classes. `tools/count_by_source.py` counts source images by split, class and image source.
+
+The subsets (`Tomato-dataset26`) hold 2,030 training, 290 validation and 144 test images. They show 897 different photographs, 68 of them with more than one copy (rotated or darkened versions), and no photograph lies in more than one subset. A photograph is identified by its file name without the export suffix and without the `dark_` and rotation prefixes. `notebooks/08_check_copies_Colab.ipynb` reproduces these numbers.
+
+The per-class counts of images and boxes are in Table 1 of the paper, and `scripts/count_dataset.py` reproduces them from the label files. Trained weights are available from the corresponding author on request.
 
 ## Licence
 
