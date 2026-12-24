@@ -1,0 +1,7 @@
+model,weights,all,flowering,fruiting,vegetative,val_py_all
+PhenoLite-ECA,/content/drive/MyDrive/Tomato-dataset26/runs/full_gated_s0/weights/best.pt,89.4,80.9,88.9,98.5,89.4
+PhenoLite-ECA,/content/drive/MyDrive/Tomato-dataset26/runs/full_gated_s1/weights/best.pt,92.3,88.0,89.7,99.3,92.3
+PhenoLite-ECA,/content/drive/MyDrive/Tomato-dataset26/runs/full_gated_s2/weights/best.pt,91.8,87.2,88.9,99.4,91.8
+YOLOv5s,/content/drive/MyDrive/Tomato-dataset26/runs/v5s_stock_s0/weights/best.pt,91.1,81.7,92.2,99.4,91.1
+YOLOv5s,/content/drive/MyDrive/Tomato-dataset26/runs/v5s_stock_s1/weights/best.pt,92.3,86.7,90.8,99.3,92.3
+YOLOv5s,/content/drive/MyDrive/Tomato-dataset26/runs/v5s_stock_s2/weights/best.pt,92.0,84.9,93.1,97.9,92.0
