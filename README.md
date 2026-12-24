@@ -25,6 +25,8 @@ not part of the repository (see "Data and weights").
 | `tools/verify_checkpoint.py` | Evaluates a trained `best.pt` with these modules on the validation and test split and compares with the logged values |
 | `tools/benchmark_latency.py` | Latency, throughput and peak memory of YOLOv5s, PhenoLite-ECA, YOLOv8s and YOLO26s on GPU and CPU (Table 8) |
 | `tools/count_by_source.py` | Counts source images by split, class and image source (own or public) |
+| `tools/evaluate_new_images.py` | Evaluates trained weights on a new set of labelled images (a zip or folder in YOLO format): removes images that are copies of dataset images, reports mAP@50 and per-class AP per weights file and as mean ± SD over seeds (Section 3.11) |
+| `tools/bootstrap_ci.py` | Bootstrap over test images: 95 % intervals of mAP@50 and per-class AP per model, and the paired interval of the difference between two models (Sections 2.6, 3.1 and 3.2) |
 | `tools/make_scenario_figure.py` | Builds a grid of hand-picked example images per growth stage and scene condition from a JSON list (`docs/scenario_figure_example.json`) |
 | `tests/test_modules.py` | Parameter counts, identity at initialisation, gradient into alpha, state-dict keys |
 | `notebooks/` | Training and evaluation notebooks, one per model family (see "Notebooks") |
@@ -112,16 +114,38 @@ All notebooks run in Google Colab on a GPU, read the dataset from Drive, train t
 | `results/yolov8s_stock_test_per_seed.csv` | YOLOv8s: test metrics per seed |
 | `results/YOLO26_individual_test_results.csv` | YOLO26s and YOLO26n: test metrics per seed |
 | `results/bench_t4.csv` | Output of `tools/benchmark_latency.py` on a Colab Tesla T4 with a 2-core Xeon CPU (Table 8): median, mean, SD and 95th percentile of the time per batch for batch sizes 1, 8 and 32, with 1 and 4 CPU threads. `gpu_peak_mem_mb` is the peak over batch sizes 1, 8 and 32 of that run; `cpu_peak_rss_mb` includes the PyTorch runtime |
+| `results/bootstrap_test_summary.csv` | Output of `tools/bootstrap_ci.py` on the test split: point estimate and 95 % bootstrap interval of mAP@50 and per-class AP for PhenoLite-ECA and YOLOv5s (mean over three seeds) |
+| `results/bootstrap_test_difference.csv` | Difference between PhenoLite-ECA and YOLOv5s (point estimate, 95 % interval of the bootstrap distribution) and the share of resamples with a positive difference |
+| `results/bootstrap_test_per_weights.csv` | mAP@50 and per-class AP of each weights file computed by `tools/bootstrap_ci.py`, with the mAP@50 printed by YOLOv5 `val.py` |
+| `results/own_summary.csv`, `results/public_summary.csv` | Output of `tools/evaluate_new_images.py` on the 30 own and 30 public images of Section 3.11 (Table 9): mean ± SD over three seeds per model and class |
 
 `scripts/welch_stats.py` reproduces the p-values of Section 3 from these files: PhenoLite-ECA against YOLOv5s, depth-matched, YOLOv8s and the six YOLOv5s runs
 0.56, 0.34, 0.58, 0.46; YOLO26s against PhenoLite-ECA and YOLOv5s 0.07 and 0.010; YOLO26s against YOLOv8s 0.005; YOLO26n against PhenoLite-ECA and YOLOv5s 0.24 and 0.34.
 The depth-matched notebook gives 89.9 ± 1.4 % test mAP@50 (per seed 90.4, 88.3, 90.9) and the YOLO26s results file 94.1 ± 0.5 %, both as in Table 4.
 
-## Data and weights
+## New images and bootstrap intervals
+
+Both scripts run in Colab after the setup of notebook 00 (patched YOLOv5 clone in `/content/yolov5`, dataset in `/content/dataset/Tomato-dataset26`). `M` is the folder with the trained runs.
+
+```bash
+M=/content/drive/MyDrive/Tomato-dataset26/runs
+# 30 new own or public images (a zip or folder with images/ and labels/ in YOLO format; `--name public` for the public set)
+python tools/evaluate_new_images.py --images Own-image-30.zip --name own \
+    --dataset /content/dataset/Tomato-dataset26 --yolov5 /content/yolov5 \
+    --model "PhenoLite-ECA=$M/full_gated_s0/weights/best.pt,$M/full_gated_s1/weights/best.pt,$M/full_gated_s2/weights/best.pt" \
+    --model "YOLOv5s=$M/v5s_stock_s0/weights/best.pt,$M/v5s_stock_s1/weights/best.pt,$M/v5s_stock_s2/weights/best.pt"
+# 95 % bootstrap intervals over the 144 test images
+python tools/bootstrap_ci.py --test-images /content/dataset/Tomato-dataset26/test/images --yolov5 /content/yolov5 \
+    --model "PhenoLite-ECA=$M/full_gated_s0/weights/best.pt,$M/full_gated_s1/weights/best.pt,$M/full_gated_s2/weights/best.pt" \
+    --model "YOLOv5s=$M/v5s_stock_s0/weights/best.pt,$M/v5s_stock_s1/weights/best.pt,$M/v5s_stock_s2/weights/best.pt" \
+    --n-boot 2000 --out bootstrap_test
+```
+
+`evaluate_new_images.py` first removes every image that is a copy of an image of the dataset (a rotated, mirrored or darkened copy, or a shared `IMG_` number) and writes the removed names to `<name>_removed.txt`. `bootstrap_ci.py` resamples the test images with replacement, recomputes AP@50 for each resample (the same resamples for all models) and prints the 95 % percentile intervals; its mAP@50 without resampling equals the value printed by `val.py`.
 
 ## Data and weights
 
-The images are not in the repository. The dataset contains 1,449 source images of tomato plants in three growth stages (flowering, fruiting, vegetative) plus background-only images. About 41 % of the source images are our own greenhouse images, taken in Bhutan with a DSLR camera between March to October 2025. The rest come from four public datasets:
+The images are not in the repository. The dataset contains 1,449 source images of tomato plants in three growth stages (flowering, fruiting, vegetative) plus background-only images. About 41 % of the source images are our own greenhouse images, taken in Bhutan with a DSLR camera from March to October 2025. The rest come from four public datasets:
 
 | Public dataset | Source | Licence |
 |---|---|---|
