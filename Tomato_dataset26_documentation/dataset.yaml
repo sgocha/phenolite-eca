@@ -1,0 +1,11 @@
+name: Tomato-dataset26
+task: object detection (YOLO format: class x_center y_center width height, normalised)
+splits:
+  train: {images: train/images, labels: train/labels, n_images: 2030}
+  valid: {images: valid/images, labels: valid/labels, n_images: 290}
+  test: {images: test/images, labels: test/labels, n_images: 144}
+nc: 3
+names:
+  0: flowering
+  1: fruiting
+  2: vegetative

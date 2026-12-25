@@ -1,0 +1,23 @@
+Dataset sources
+
+Own images
+Tomato plants photographed in greenhouses in Bhutan with a DSLR camera, March to October 2025, by several people
+of the research project.
+
+Public images
+Public images were selected from four public datasets according to similarity in plant morphology, background
+complexity and lighting, and annotated for the three growth stages (flowering, fruiting, vegetative).
+
+| Dataset | Source | Licence |
+| Tomato Maturity Detection and Quality Grading Dataset (Khatun et al., 2023) | Mendeley Data, https://doi.org/10.17632/s42kpg8h37.1 | CC BY 4.0 |
+| Real-world Tomato Image Dataset (Math, 2020) | Mendeley Data, https://doi.org/10.17632/9zyvdgp83m.1 | CC BY 4.0 |
+| Tomato Flower 3-Class Dataset (Karim, 2024) | Kaggle, jawadulkarim117/tomato-flower-3-class | MIT |
+| Tomato Plant Stages Dataset (Sudheer, 2024) | Kaggle, arjunsudheer326/tomato-plant-stages-dataset | CC BY-NC-SA 4.0 |
+
+Classes: 0 flowering, 1 fruiting, 2 vegetative. Each annotated image contains one class; plants with flowers and fruit
+are labelled fruiting. Background-only images have an empty label file.
+
+Subsets (Tomato-dataset26): 2030 train, 290 valid, 144 test images, 2464 in total, 897 different photographs.
+File names: the prefixes 90_, 180_, 270_ and dark_ mark rotated and darkened copies of a photograph, and the suffix
+.rf.<hash> is the export suffix. The photograph key is the file name without the export suffix and without these
+prefixes (IMG_<number> for the camera files).

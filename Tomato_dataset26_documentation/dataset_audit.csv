@@ -1,0 +1,5 @@
+split,images,label_files,images_without_label,labels_without_image,background_images,distinct_image_sizes,smallest_image,largest_image
+train,2030,2030,0,0,26,1,640x640,640x640
+valid,290,290,0,0,0,1,640x640,640x640
+test,144,144,0,0,0,1,640x640,640x640
+all,2464,2464,0,0,26,,,
